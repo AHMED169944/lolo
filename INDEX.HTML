@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0"/>
+
+  <title>HBD Lolo ❤️</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+
+      background: linear-gradient(
+      135deg,
+      #1a0033,
+      #4b0082,
+      #6a0dad
+      );
+
+      min-height:100vh;
+      overflow:hidden;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      position:relative;
+
+    }
+
+    /* الخلفية */
+
+    .bg{
+
+      position:absolute;
+      width:100%;
+      height:100%;
+      overflow:hidden;
+      z-index:0;
+
+    }
+
+    .circle{
+
+      position:absolute;
+      border-radius:50%;
+      background:rgba(255,255,255,0.08);
+      animation: float 10s infinite linear;
+
+    }
+
+    .circle:nth-child(1){
+
+      width:220px;
+      height:220px;
+      top:10%;
+      left:10%;
+
+    }
+
+    .circle:nth-child(2){
+
+      width:300px;
+      height:300px;
+      bottom:10%;
+      right:10%;
+      animation-duration:14s;
+
+    }
+
+    .circle:nth-child(3){
+
+      width:150px;
+      height:150px;
+      bottom:20%;
+      left:40%;
+      animation-duration:8s;
+
+    }
+
+    @keyframes float{
+
+      0%{
+        transform:translateY(0px)
+        rotate(0deg);
+      }
+
+      50%{
+        transform:translateY(-30px)
+        rotate(180deg);
+      }
+
+      100%{
+        transform:translateY(0px)
+        rotate(360deg);
+      }
+
+    }
+
+    /* البداية */
+
+    .start-box{
+
+      width:90%;
+      max-width:500px;
+      background:#5c0000;
+      padding:40px 20px;
+      border-radius:25px;
+      text-align:center;
+      color:white;
+      z-index:2;
+      cursor:pointer;
+      transition:1s;
+      box-shadow:0 0 30px rgba(0,0,0,.5);
+
+    }
+
+    .start-box h1{
+
+      font-size:35px;
+      margin-bottom:20px;
+
+    }
+
+    .start-box h2{
+
+      font-size:30px;
+      line-height:1.8;
+
+    }
+
+    .hide{
+
+      transform:scale(0)
+      rotate(720deg);
+
+      opacity:0;
+
+    }
+
+    /* صفحة الصور */
+
+    .gallery-page{
+
+      position:absolute;
+      width:100%;
+      height:100%;
+      display:none;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      z-index:2;
+      padding:20px;
+
+    }
+
+    .gallery-title{
+
+      color:white;
+      font-size:40px;
+      margin-bottom:20px;
+      text-shadow:0 0 10px black;
+
+    }
+
+    /* شكل الانستا */
+
+    .slider{
+
+      width:90%;
+      max-width:400px;
+      height:75vh;
+      background:#5c0000;
+      border-radius:30px;
+      overflow:hidden;
+      box-shadow:0 0 30px rgba(0,0,0,.5);
+      position:relative;
+
+    }
+
+    .slide{
+
+      position:absolute;
+      width:100%;
+      height:100%;
+      top:100%;
+      left:0;
+      transition:1s ease;
+
+    }
+
+    .slide.active{
+
+      top:0;
+
+    }
+
+    .slide.prev{
+
+      top:-100%;
+
+    }
+
+    .slide img,
+    .slide video{
+
+      width:100%;
+      height:100%;
+      object-fit:cover;
+
+    }
+
+    /* الرسالة النهائية */
+
+    .final-message{
+
+      width:100%;
+      height:100%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      color:white;
+      font-size:30px;
+      line-height:2;
+      padding:20px;
+      animation: fade 2s;
+
+    }
+
+    @keyframes fade{
+
+      from{
+        opacity:0;
+        transform:scale(.8);
+      }
+
+      to{
+        opacity:1;
+        transform:scale(1);
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- الخلفية -->
+
+  <div class="bg">
+
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+
+  </div>
+
+  <!-- البداية -->
+
+  <div class="start-box"
+       id="startBox">
+
+    <h1>
+      25/7/2008 😍😍😍
+    </h1>
+
+    <h2>
+
+      كل سنة وانتي اول
+      طيبببببةةةةة ❤️ <br>
+
+      يالولووووووو 😍🥳
+
+    </h2>
+
+  </div>
+
+  <!-- الجاليري -->
+
+  <div class="gallery-page"
+       id="galleryPage">
+
+    <div class="gallery-title">
+      HBD 😍🥳
+    </div>
+
+    <div class="slider"
+         id="slider">
+
+      <!-- الصور -->
+
+      <div class="slide active">
+        <img src="photo 1.jpg">
+      </div>
+
+      <div class="slide">
+        <img src="photo 2.jpg">
+      </div>
+
+      <div class="slide">
+        <img src="photo 3.jpg">
+      </div>
+
+      <div class="slide">
+        <img src="photo 4.jpg">
+      </div>
+
+      <div class="slide">
+        <img src="photo 5.jpg">
+      </div>
+
+      <div class="slide">
+        <img src="photo 6.jpg">
+      </div>
+
+      <div class="slide">
+        <img src="photo 7.jpg">
+      </div>
+
+      <div class="slide">
+        <img src="photo 8.jpg">
+      </div>
+      <div class="slide">
+        <img src="photo 9.jpg">
+      </div>
+      <div class="slide">
+        <img src="photo 10.jpg">
+      </div>
+      <div class="slide">
+        <img src="photo 11.jpg">
+      </div>
+      <div class="slide">
+        <img src="photo 13.jpg">
+      </div>
+      <div class="slide">
+        <img src="photo 14.jpg">
+      </div>
+      <div class="slide">
+        <img src="photo 15.jpg">
+      </div>
+      <div class="slide">
+        <img src="photo 16.jpg">
+      </div>
+      <div class="slide">
+        <img src="photo 17.jpg">
+      </div>
+      <div class="slide">
+        <img src="photo 18.jpg">
+      </div>
+      <div class="slide">
+        <img src="photo 19.jpg">
+      </div>
+      <div class="slide">
+        <img src="photo 20.jpg">
+      </div>
+      <div class="slide">
+        <img src="photo 21.jpg">
+      </div>
+      <div class="slide">
+        <img src="photo 22.jpg">
+      </div>
+
+      <!-- الفيديوهات -->
+
+      <div class="slide">
+        <video src="1.mp4" muted></video>
+      </div>
+
+      <div class="slide">
+        <video src="2.mp4" muted></video>
+      </div>
+
+      <div class="slide">
+        <video src="3.mp4" muted></video>
+      </div>
+
+      <div class="slide">
+        <video src="4.mp4" muted></video>
+      </div>
+      <div class="slide">
+        <video src="5.mp4" muted></video>
+      </div>
+      <div class="slide">
+        <video src="6.mp4" muted></video>
+      </div>
+      <div class="slide">
+        <video src="7.mp4" muted></video>
+      </div>
+      <div class="slide">
+        <video src="8.mp4" muted></video>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    const startBox =
+    document.getElementById("startBox");
+
+    const galleryPage =
+    document.getElementById("galleryPage");
+
+    const slider =
+    document.getElementById("slider");
+
+    startBox.onclick = () => {
+
+      startBox.classList.add("hide");
+
+      setTimeout(() => {
+
+        startBox.style.display = "none";
+
+        galleryPage.style.display = "flex";
+
+        startSlider();
+
+      },1000);
+
+    }
+
+    /* العناصر */
+
+    let slides = Array.from(
+      document.querySelectorAll(".slide")
+    );
+
+    /* ترتيب عشوائي */
+
+    slides.sort(() => Math.random() - 0.5);
+
+    slides.forEach(slide => {
+
+      slider.appendChild(slide);
+
+    });
+
+    let current = 0;
+
+    function startSlider(){
+
+      showSlide(current);
+
+      const interval = setInterval(() => {
+
+        slides[current]
+        .classList.remove("active");
+
+        slides[current]
+        .classList.add("prev");
+
+        let videoOld =
+        slides[current]
+        .querySelector("video");
+
+        if(videoOld){
+
+          videoOld.pause();
+          videoOld.currentTime = 0;
+
+        }
+
+        current++;
+
+        /* النهاية */
+
+        if(current >= slides.length){
+
+          clearInterval(interval);
+
+          setTimeout(() => {
+
+            slider.innerHTML = `
+
+              <div class="final-message">
+
+                كل سنة وانتي طيبة
+                يا لولو 🥳❤️ <br><br>
+
+                وتحققي اللي نفسك فيه ✨❤️
+                <br><br>
+
+                وتبقي دكتورة اسنان
+                ان شاء الله 🦷❤️
+
+              </div>
+
+            `;
+
+          },1000);
+
+          return;
+
+        }
+
+        showSlide(current);
+
+      },3000);
+
+    }
+
+    function showSlide(index){
+
+      slides.forEach(slide => {
+
+        slide.classList.remove(
+        "active",
+        "prev"
+        );
+
+      });
+
+      slides[index]
+      .classList.add("active");
+
+      let video =
+      slides[index]
+      .querySelector("video");
+
+      if(video){
+
+        video.play();
+
+      }
+
+    }
+
+  </script>
+
+</body>
+
+</html>
